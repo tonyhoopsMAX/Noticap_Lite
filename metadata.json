@@ -1,0 +1,8 @@
+{
+  "name": "NotiCap Lite",
+  "description": "Clean, offline, bloat-free notification capping with 7-day held vs allowed charts, three themes, and zero AI or telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

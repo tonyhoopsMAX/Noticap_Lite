@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, zero-PII daily or weekly competition score recording how many noisy notifications a user quietly held in NotiCap. Clients write FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the competitor."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Short public nickname chosen by the user (2–30 characters, no email/PII)."
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "ISO country code or GLOBAL (2–10 characters)."
+        },
+        "periodType": {
+          "type": "string",
+          "enum": ["DAY", "WEEK"],
+          "description": "Competition window type."
+        },
+        "periodKey": {
+          "type": "string",
+          "description": "Day key (YYYY-MM-DD) or ISO week key (YYYY-Www)."
+        },
+        "heldCount": {
+          "type": "integer",
+          "description": "Total notifications silently held during this period (0–100000)."
+        },
+        "allowedCount": {
+          "type": "integer",
+          "description": "Total notifications allowed through during this period (0–100000)."
+        },
+        "focusMinutes": {
+          "type": "integer",
+          "description": "Total completed calm Focus minutes during this period (0–100000)."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current Focus streak in days (0–3650)."
+        },
+        "publicEntry": {
+          "type": "boolean",
+          "description": "Whether this score is visible on the live community leaderboard."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when score was last synced (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "countryCode",
+        "periodType",
+        "periodKey",
+        "heldCount",
+        "allowedCount",
+        "focusMinutes",
+        "streakDays",
+        "publicEntry",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard_entries/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "One competition score document per user per day/week (entryId = periodKey + '_' + userId)."
+    }
+  }
+}

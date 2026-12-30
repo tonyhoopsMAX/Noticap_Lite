@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-noticap-5404d403-2aba-4d00-8170-ae6a779a82db</string>
+    <string name="recaptcha_site_key" translatable="false">6LdAMVMuAAAAAHa_WLQShY7CzuJp4asIHDhYtVpS</string>
+</resources>

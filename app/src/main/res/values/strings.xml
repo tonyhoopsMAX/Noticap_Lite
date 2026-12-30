@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">NotiCap Lite</string>
+    <string name="splash_wordmark">NotiCap</string>
+    <string name="splash_badge_lite">LITE</string>
+    <string name="splash_tagline">Calm focus. Zero bloat.</string>
+    <string name="splash_icon_cd">NotiCap Lite bell emblem</string>
+    <string name="splash_skip_hint">Tap to skip</string>
+    <string name="widget_circle_desc">Compact circle widget showing today\'s held alerts</string>
+    <string name="widget_cloud_desc">Soft cloud widget showing allowed vs held status</string>
+    <string name="widget_custom_desc">Clean pill widget for quick NotiCap Lite status</string>
+</resources>
